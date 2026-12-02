@@ -400,6 +400,78 @@ dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animatio
   .dlg{max-height:calc(100dvh - 8px)}
   .dlg-head,.dlg-body,.dlg-foot{padding-left:16px;padding-right:16px}
 }
+   /* ===== BANNER DE FIM DE ANO ===== */
+
+.seasonal-divider {
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  margin: 30px 0 22px;
+  padding: 30px 22px;
+  text-align: center;
+  color: #fff8e9;
+  border: 3px double #d9bd79;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff25 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 75%, #ffffff20 0 2px, transparent 3px),
+    linear-gradient(115deg, #76212b, #123e30 52%, #b18b4b);
+  box-shadow: 0 10px 28px #172b2026;
+}
+
+.seasonal-divider::before,
+.seasonal-divider::after {
+  content: "✦  ❄  ✧  ❄  ✦";
+  display: block;
+  color: #f2dca8;
+  letter-spacing: 13px;
+  font-size: 17px;
+}
+
+.seasonal-divider h2 {
+  margin: 12px 0 7px;
+  color: #fff4d7;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 4vw, 36px);
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #0005;
+}
+
+.seasonal-divider p {
+  margin: 0;
+  color: #fff8e9;
+  font-size: 14px;
+}
+
+.seasonal-divider .seasonal-greeting {
+  display: block;
+  margin-top: 13px;
+  color: #f4d99b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.seasonal-divider .seasonal-decoration {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 35px;
+  opacity: .9;
+}
+
+.seasonal-divider .left-decoration { left: 20px; }
+.seasonal-divider .right-decoration { right: 20px; }
+
+@media (max-width: 600px) {
+  .seasonal-divider {
+    padding: 25px 16px;
+  }
+
+  .seasonal-divider .seasonal-decoration {
+    display: none;
+  }
+}
 
 /* =====================================================================
    9. RODAPÉ E AVISOS
@@ -1388,7 +1460,29 @@ function renderLessons() {
     grid.innerHTML = `<div class="empty"><strong>Nenhuma aula encontrada</strong>Tente buscar por outro título, data ou palavra do conteúdo.</div>`;
     return;
   }
+const decemberIndex = list.findIndex(l => l.date >= '2026-12-01');
+
+if (decemberIndex === -1) {
   grid.innerHTML = list.map(cardHTML).join('');
+} else {
+  const beforeDecember = list.slice(0, decemberIndex);
+  const decemberLessons = list.slice(decemberIndex);
+
+  const banner = `
+    <section class="seasonal-divider">
+      <span class="seasonal-decoration left-decoration">🎄</span>
+      <span class="seasonal-decoration right-decoration">✨</span>
+      <h2>Boas Festas!</h2>
+      <p>Um ciclo de aprendizado se aproxima do fim, mas novas conquistas estão por vir.</p>
+      <span class="seasonal-greeting">Feliz Natal • Paz • Luz • Um Ano-Novo de realizações</span>
+    </section>
+  `;
+
+  grid.innerHTML =
+    beforeDecember.map(cardHTML).join('') +
+    banner +
+    decemberLessons.map(cardHTML).join('');
+}
 }
 
 function renderAdmin() {
