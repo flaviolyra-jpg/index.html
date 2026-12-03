@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1d4a'/%3E%3Cpath d='M56 12 24 56h22l-6 32 36-48H54z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 /* =====================================================================
@@ -21,7 +21,10 @@
   --blue-200:#cfe0fb; --blue-100:#e6effd; --blue-50:#f4f8ff;
   --ink:#0c1a3a; --text:#26324f; --muted:#5f6b87; --faint:#8b95ae; --line:#dbe4f4;
   --ok:#0f8f62; --danger:#c8372d;
+  --xmas-green-950:#071d16; --xmas-green-900:#0d3326; --xmas-green-800:#154a38;
+  --xmas-red:#8f1d24; --xmas-gold:#d4af5a; --xmas-gold-light:#f5e3b3; --xmas-champagne:#fcf7ea;
   --font-display:'Archivo','Segoe UI',system-ui,sans-serif;
+  --font-serif:'Cormorant Garamond',Georgia,serif;
   --font-body:'Source Sans 3','Segoe UI',system-ui,sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --shadow:0 1px 2px rgba(10,29,74,.06),0 10px 26px -14px rgba(10,29,74,.28);
@@ -36,7 +39,6 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 [hidden]{display:none !important}
 body{
   margin:0; font:400 1.05rem/1.55 var(--font-body); color:var(--text); background-color:#fff;
-  /* trilhas de circuito discretas no fundo branco */
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%232457c5' stroke-opacity='.07'%3E%3Cpath d='M0 40h50l10 10h40M100 50v40h60M20 160v-50h40l10-10M120 0v30h40'/%3E%3C/g%3E%3Cg fill='%232457c5' fill-opacity='.10'%3E%3Ccircle cx='50' cy='40' r='2.5'/%3E%3Ccircle cx='100' cy='90' r='2.5'/%3E%3Ccircle cx='60' cy='100' r='2.5'/%3E%3Ccircle cx='120' cy='30' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 body:has(dialog[open]){overflow:hidden}
@@ -205,6 +207,53 @@ code{font-family:var(--font-mono);font-size:.88em;background:var(--blue-100);col
 .empty strong{display:block;font:700 1.15rem var(--font-display);color:var(--navy-900);margin-bottom:6px}
 .empty .btn{margin-top:16px}
 
+/* Cartões Especiais de Dezembro (Edição Natal e Ano-Novo) */
+.card.card-seasonal{
+  border:1.5px solid #d4af5a;
+  background:linear-gradient(180deg,#ffffff 0%,#fffdf7 100%);
+  box-shadow:0 4px 14px rgba(13,51,38,.08),0 14px 28px -16px rgba(180,138,54,.38);
+}
+.card.card-seasonal:hover{
+  border-color:#b88c32;
+  box-shadow:0 8px 20px rgba(13,51,38,.12),0 20px 36px -16px rgba(180,138,54,.5);
+}
+.card.card-seasonal .cover{
+  border-bottom:2px solid #d4af5a;
+}
+.card.card-seasonal .cover .num{
+  background:linear-gradient(135deg,rgba(13,51,38,.92),rgba(143,29,36,.88));
+  border:1px solid rgba(245,227,179,.55);
+  color:#fff8e6;
+}
+.card-seasonal-tag{
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(11,43,32,.88);
+  border:1px solid #e6c675;
+  color:#fcf0cf;
+  font:600 .74rem/1 var(--font-body);
+  letter-spacing:.03em;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);
+}
+.card.card-seasonal .card-body time{
+  color:#8f1d24;
+}
+.card.card-seasonal .card-actions .open{
+  background:linear-gradient(135deg,#0d3326,#174e3b);
+  border:1px solid #c9a24b;
+  color:#fffaf0;
+}
+.card.card-seasonal .card-actions .open:hover{
+  background:linear-gradient(135deg,#154a38,#8f1d24);
+}
+
 /* =====================================================================
    6. CALCULADORA DE RESISTORES
    ===================================================================== */
@@ -279,93 +328,215 @@ dialog[open]{animation:dlgIn .26s cubic-bezier(.2,.9,.3,1.1)}
 dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animation:fadeIn .2s ease}
 #dlgForm,#dlgPublish,#dlgFirebase{max-width:min(720px,calc(100vw - 24px))}
 #dlgConfirm{max-width:min(440px,calc(100vw - 24px))}
-.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);margin:0}
-.dlg-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:18px 22px;color:#fff;background-image:var(--tile-light),linear-gradient(135deg,var(--navy-950),var(--navy-800))}
+.dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);margin:0;position:relative}
+.dlg-head{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:18px 22px;color:#fff;background-image:var(--tile-light),linear-gradient(135deg,var(--navy-950),var(--navy-800));position:relative;overflow:hidden}
 .dlg-head h2{color:#fff;font:700 1.35rem/1.25 var(--font-display)}
 .dlg-head p{color:var(--blue-200);font-size:.92rem;margin-top:4px}
 .chip{display:inline-block;font:500 .86rem var(--font-mono);padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.14);margin-right:8px}
-.x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:1rem;transition:background .15s}
+.x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:1rem;transition:background .15s;position:relative;z-index:5}
 .x:hover{background:rgba(255,255,255,.28)}
 
-/* ===== EDIÇÃO ESPECIAL: NATAL E ANO-NOVO ===== */
-
-.dlg-head {
-  position: relative;
-  overflow: hidden;
+/* =====================================================================
+   8.1 EDIÇÃO ESPECIAL: NATAL & ANO-NOVO NA JANELA DA AULA
+   ===================================================================== */
+.seasonal-fireworks{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:12;
+  opacity:0;
+  transition:opacity .45s ease;
+}
+#dlgLesson.seasonal .seasonal-fireworks.is-active{
+  opacity:1;
 }
 
-/* Cabeçalho especial */
-#dlgLesson.seasonal .dlg-head {
-  background-image:
-    radial-gradient(circle at 88% 18%, rgba(255,220,150,.20), transparent 23%),
-    var(--tile-light),
-    linear-gradient(125deg, #071632, #102d5c 58%, #173b67);
-  border-bottom: 3px solid #c7a45e;
+#dlgLesson.seasonal{
+  border:2px solid #d4af5a;
+  box-shadow:0 32px 90px -20px rgba(7,29,22,.78),0 0 0 1px rgba(245,227,179,.35);
 }
 
-/* Estrelas e flocos */
-#dlgLesson.seasonal .dlg-head::after {
-  content: "✦ ❄ ✧ ❄ ✦";
-  position: absolute;
-  right: 65px;
-  top: 12px;
-  color: rgba(255,232,184,.75);
-  font-size: 1.15rem;
-  letter-spacing: .25em;
-  pointer-events: none;
+#dlgLesson.seasonal .dlg-head{
+  padding-top:34px;
+  padding-bottom:22px;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(255,229,163,.22), transparent 34%),
+    radial-gradient(circle at 14% 85%, rgba(143,29,36,.32), transparent 42%),
+    linear-gradient(128deg, #071d16 0%, #0d3326 48%, #164735 76%, #59161c 100%);
+  border-bottom:3px solid #d4af5a;
 }
 
-/* Identificação da edição */
-.seasonal-label {
-  display: none;
-  align-items: center;
-  gap: 7px;
-  margin-top: 9px;
-  padding: 5px 11px;
-  border: 1px solid rgba(231,201,139,.55);
-  border-radius: 999px;
-  background: rgba(255,255,255,.09);
-  color: #f3dfb5;
-  font-size: .8rem;
-  font-weight: 600;
+/* Faixa superior com Papai Noel cruzando horizontalmente */
+.santa-track{
+  display:none;
+  position:absolute;
+  top:5px;
+  left:0;
+  right:0;
+  height:24px;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:3;
+  border-bottom:1px dashed rgba(245,227,179,.22);
+}
+#dlgLesson.seasonal .santa-track{display:block}
+.santa-sleigh{
+  position:absolute;
+  top:1px;
+  left:-170px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  color:#fff5d6;
+  font-size:.78rem;
+  font-weight:600;
+  text-shadow:0 1px 6px rgba(0,0,0,.55);
+  animation:santaFly 18s linear infinite;
+}
+.santa-trail{
+  letter-spacing:3px;
+  color:#f5d586;
+  font-size:.7rem;
+  opacity:.85;
 }
 
-#dlgLesson.seasonal .seasonal-label {
-  display: inline-flex;
+/* Pontos luminosos e estrelas brilhantes no cabeçalho */
+.seasonal-sparkles{
+  display:none;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+#dlgLesson.seasonal .seasonal-sparkles{display:block}
+.seasonal-sparkles i{
+  position:absolute;
+  font-style:normal;
+  color:#f7dfa0;
+  text-shadow:0 0 8px rgba(255,226,148,.9);
+  animation:twinkle 2.8s ease-in-out infinite;
+}
+.seasonal-sparkles i:nth-child(1){top:34px;right:136px;font-size:.9rem;animation-delay:0s}
+.seasonal-sparkles i:nth-child(2){top:52px;right:185px;font-size:.65rem;animation-delay:.7s}
+.seasonal-sparkles i:nth-child(3){bottom:14px;right:155px;font-size:.82rem;animation-delay:1.3s}
+.seasonal-sparkles i:nth-child(4){top:36px;left:48%;font-size:.6rem;animation-delay:1.9s}
+.seasonal-sparkles i:nth-child(5){bottom:16px;left:56%;font-size:.75rem;animation-delay:.4s}
+
+/* Ornamentos do cabeçalho: Guirlanda estática + Sinos animados */
+.seasonal-head-decor{
+  display:none;
+  align-items:center;
+  gap:10px;
+  margin-right:8px;
+  position:relative;
+  z-index:4;
+  flex:none;
+}
+#dlgLesson.seasonal .seasonal-head-decor{display:flex}
+.orn-wreath{
+  width:46px;
+  height:46px;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));
+}
+.orn-bells{
+  width:44px;
+  height:44px;
+  transform-origin:50% 8%;
+  animation:bellSwing 3.4s ease-in-out infinite;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));
 }
 
-/* Detalhes dourados */
-#dlgLesson.seasonal .lv-sec h3 {
-  border-bottom-color: #eadfc8;
+#dlgLesson.seasonal .chip{
+  background:rgba(143,29,36,.75);
+  border:1px solid rgba(245,227,179,.5);
+  color:#fff8e6;
 }
 
-/* Rodapé comemorativo */
-#dlgLesson.seasonal .dlg-foot {
-  background: linear-gradient(90deg, #f7f8fc, #fffaf0);
-  border-top: 1px solid #e7d9b9;
+.seasonal-label{
+  display:none;
+  align-items:center;
+  gap:7px;
+  margin-top:10px;
+  padding:5px 12px;
+  border:1px solid rgba(245,227,179,.6);
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(212,175,90,.18));
+  color:#f9e7bc;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+#dlgLesson.seasonal .seasonal-label{display:inline-flex}
+
+/* Corpo e detalhes dourados da aula especial */
+#dlgLesson.seasonal .dlg-body{
+  background:
+    radial-gradient(circle at 96% 4%, rgba(212,175,90,.08), transparent 28%),
+    linear-gradient(180deg, #fffdf8 0%, #ffffff 28%);
+}
+#dlgLesson.seasonal .lv-sec h3{
+  color:#0d3326;
+  border-bottom-color:#e5d3a7;
+}
+#dlgLesson.seasonal .lv-sec h3::before{
+  content:"✦ ";
+  color:#b88c32;
+  font-size:.9em;
 }
 
-#dlgLesson.seasonal .dlg-foot::before {
-  content: "✧ Boas Festas • Feliz Natal • Feliz Ano-Novo ✧";
-  margin-right: auto;
-  color: #8b6b32;
-  font-size: .82rem;
-  font-weight: 700;
+/* Rodapé comemorativo com Árvore, Presentes, Velas e Bengalas (estáticos, sem atrapalhar leitura) */
+#dlgLesson.seasonal .dlg-foot{
+  background:linear-gradient(90deg,#f7f3e6 0%,#fffdf7 52%,#f4efe0 100%);
+  border-top:2px solid #dfc68a;
+  align-items:center;
+  gap:12px;
+}
+.seasonal-foot-scene{
+  display:none;
+  align-items:center;
+  gap:10px;
+  margin-right:auto;
+  min-width:0;
+}
+#dlgLesson.seasonal .seasonal-foot-scene{display:flex}
+.seasonal-foot-svg{
+  width:118px;
+  height:42px;
+  flex:none;
+}
+.seasonal-foot-msg{
+  display:flex;
+  flex-direction:column;
+  line-height:1.25;
+}
+.seasonal-foot-msg strong{
+  font:700 .86rem var(--font-display);
+  color:#0d3326;
+  letter-spacing:.02em;
+}
+.seasonal-foot-msg span{
+  font-size:.78rem;
+  color:#8a6827;
+  font-weight:600;
+}
+#dlgLesson.seasonal .dlg-foot .btn-primary{
+  background:linear-gradient(135deg,#0d3326,#174e3b);
+  border:1px solid #c9a24b;
+  color:#fffaf0;
+}
+#dlgLesson.seasonal .dlg-foot .btn-primary:hover{
+  background:linear-gradient(135deg,#154a38,#8f1d24);
+}
+@media(max-width:640px){
+  .seasonal-head-decor{display:none !important}
+  .seasonal-foot-scene{flex-basis:100%;justify-content:center}
 }
 
-#dlgLesson.seasonal .dlg-foot .btn-primary {
-  background: #102b59;
-}
-
-@media(max-width:600px) {
-  #dlgLesson.seasonal .dlg-foot::before {
-    flex-basis: 100%;
-    text-align: center;
-  }
-}
-
-.dlg-body{padding:20px 22px;overflow:auto;flex:1}
-.dlg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);background:var(--blue-50)}
+.dlg-body{padding:20px 22px;overflow:auto;flex:1;position:relative;z-index:2}
+.dlg-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);background:var(--blue-50);position:relative;z-index:2}
 .lv-sec{margin-bottom:22px}
 .lv-sec h3{font:700 1.05rem var(--font-display);margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--blue-100)}
 .prose{white-space:pre-wrap;line-height:1.7;max-width:72ch}
@@ -400,77 +571,85 @@ dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animatio
   .dlg{max-height:calc(100dvh - 8px)}
   .dlg-head,.dlg-body,.dlg-foot{padding-left:16px;padding-right:16px}
 }
-   /* ===== BANNER DE FIM DE ANO ===== */
 
-.seasonal-divider {
-  grid-column: 1 / -1;
-  position: relative;
-  overflow: hidden;
-  margin: 30px 0 22px;
-  padding: 30px 22px;
-  text-align: center;
-  color: #fff8e9;
-  border: 3px double #d9bd79;
-  border-radius: 18px;
+/* =====================================================================
+   8.2 FAIXA COMEMORATIVA DE FIM DE ANO (PÁGINA 2 DO PDF)
+   ===================================================================== */
+.seasonal-divider{
+  grid-column:1 / -1;
+  position:relative;
+  overflow:hidden;
+  margin:22px 0 14px;
+  padding:28px 24px 26px;
+  text-align:center;
+  color:#fff9ec;
+  border:2px solid #d9b662;
+  border-radius:20px;
   background:
-    radial-gradient(circle at 15% 20%, #ffffff25 0 2px, transparent 3px),
-    radial-gradient(circle at 85% 75%, #ffffff20 0 2px, transparent 3px),
-    linear-gradient(115deg, #76212b, #123e30 52%, #b18b4b);
-  box-shadow: 0 10px 28px #172b2026;
+    radial-gradient(ellipse at 50% 0%, rgba(255,226,148,.22) 0%, transparent 58%),
+    radial-gradient(circle at 12% 24%, rgba(255,240,196,.25) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 28%, rgba(255,240,196,.25) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 22% 82%, rgba(255,240,196,.2) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 80% 78%, rgba(255,240,196,.2) 0 1.5px, transparent 2.5px),
+    linear-gradient(135deg, #071f17 0%, #0e3829 35%, #154d39 65%, #09261c 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(10,36,27,.85),
+    inset 0 0 0 5px rgba(217,182,98,.55),
+    0 16px 36px -14px rgba(7,31,23,.55);
 }
-
-.seasonal-divider::before,
-.seasonal-divider::after {
-  content: "✦  ❄  ✧  ❄  ✦";
-  display: block;
-  color: #f2dca8;
-  letter-spacing: 13px;
-  font-size: 17px;
+.seasonal-garland-top{
+  width:min(680px,100%);
+  height:auto;
+  margin:0 auto 6px;
+  display:block;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));
 }
-
-.seasonal-divider h2 {
-  margin: 12px 0 7px;
-  color: #fff4d7;
-  font-family: Georgia, serif;
-  font-size: clamp(24px, 4vw, 36px);
-  letter-spacing: 1px;
-  text-shadow: 0 2px 8px #0005;
+.seasonal-divider h2{
+  margin:4px 0 8px;
+  color:#f9e4ad;
+  font-family:var(--font-serif);
+  font-weight:700;
+  font-size:clamp(1.85rem,4.2vw,2.75rem);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-shadow:0 2px 12px rgba(0,0,0,.55),0 0 24px rgba(217,182,98,.35);
 }
-
-.seasonal-divider p {
-  margin: 0;
-  color: #fff8e9;
-  font-size: 14px;
+.seasonal-divider p{
+  margin:0 auto;
+  max-width:56ch;
+  color:#f5efe0;
+  font-size:1.02rem;
+  line-height:1.5;
 }
-
-.seasonal-divider .seasonal-greeting {
-  display: block;
-  margin-top: 13px;
-  color: #f4d99b;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.seasonal-divider .seasonal-greeting{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+  padding:6px 18px;
+  border-radius:999px;
+  background:linear-gradient(90deg,rgba(143,29,36,.78),rgba(177,139,75,.35),rgba(143,29,36,.78));
+  border:1px solid rgba(244,217,155,.55);
+  color:#fbe7b8;
+  font:700 .78rem/1.2 var(--font-display);
+  letter-spacing:.16em;
+  text-transform:uppercase;
 }
-
-.seasonal-divider .seasonal-decoration {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 35px;
-  opacity: .9;
+.seasonal-corner{
+  position:absolute;
+  bottom:14px;
+  width:52px;
+  height:52px;
+  opacity:.85;
+  pointer-events:none;
 }
-
-.seasonal-divider .left-decoration { left: 20px; }
-.seasonal-divider .right-decoration { right: 20px; }
-
-@media (max-width: 600px) {
-  .seasonal-divider {
-    padding: 25px 16px;
-  }
-
-  .seasonal-divider .seasonal-decoration {
-    display: none;
-  }
+.seasonal-corner.left{left:18px}
+.seasonal-corner.right{right:18px;transform:scaleX(-1)}
+@media (max-width:640px){
+  .seasonal-divider{padding:22px 14px 20px}
+  .seasonal-corner{display:none}
 }
 
 /* =====================================================================
@@ -502,20 +681,132 @@ dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animatio
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(106,155,239,.55)}50%{box-shadow:0 0 0 7px rgba(106,155,239,0)}}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+@keyframes bellSwing{
+  0%,100%{transform:rotate(0deg)}
+  20%{transform:rotate(8deg)}
+  40%{transform:rotate(-7deg)}
+  60%{transform:rotate(5deg)}
+  80%{transform:rotate(-3deg)}
+}
+@keyframes twinkle{
+  0%,100%{opacity:.35;transform:scale(.88)}
+  50%{opacity:1;transform:scale(1.18)}
+}
+@keyframes santaFly{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(1120px)}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .santa-track,.seasonal-fireworks{display:none !important}
 }
 </style>
 </head>
 
 <body>
 
-<!-- Ícones SVG reutilizáveis -->
+<!-- Ícones SVG reutilizáveis (Elétrica + Ornamentos Natalinos/Ano-Novo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4.5 14H10l-1 8 9-12h-5.5z" fill="currentColor"/></symbol>
   <symbol id="ic-resistor" viewBox="0 0 48 16"><path d="M0 8h8l3-6 6 12 6-12 6 12 6-12 3 6h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="ic-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M22 10v4M8 12h6M11 9v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="ic-lamp" viewBox="0 0 24 24"><path d="M9 21h6M10 17.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+  <!-- Guirlanda Natalina com laço vermelho e pinhas (Ref. PDF pág. 2 e 3) -->
+  <symbol id="ic-xmas-wreath" viewBox="0 0 64 64">
+    <circle cx="32" cy="34" r="19" fill="none" stroke="#165c42" stroke-width="9"/>
+    <circle cx="32" cy="34" r="19" fill="none" stroke="#247a59" stroke-width="4" stroke-dasharray="5 4"/>
+    <circle cx="32" cy="34" r="19" fill="none" stroke="#e3bf6b" stroke-width="1.4" stroke-dasharray="2 7"/>
+    <circle cx="16" cy="26" r="2.4" fill="#c92a34"/>
+    <circle cx="48" cy="26" r="2.4" fill="#c92a34"/>
+    <circle cx="18" cy="44" r="2.4" fill="#f2d27c"/>
+    <circle cx="46" cy="44" r="2.4" fill="#f2d27c"/>
+    <circle cx="32" cy="53" r="2.6" fill="#c92a34"/>
+    <!-- Laço vermelho no topo -->
+    <path d="M32 15c-6-6-13-4-12 2 1 4 7 3 12 0 5 3 11 4 12 0 1-6-6-8-12-2z" fill="#b8232d" stroke="#f5d787" stroke-width="1"/>
+    <path d="M29 17l-4 10 4-2 3 3V17zm6 0l4 10-4-2-3 3V17z" fill="#9c1922"/>
+    <circle cx="32" cy="16" r="3" fill="#e6be63"/>
+  </symbol>
+
+  <!-- Sinos Dourados com laço (Ref. PDF pág. 2 e 3) -->
+  <symbol id="ic-xmas-bells" viewBox="0 0 64 64">
+    <g transform="rotate(-14 26 24)">
+      <path d="M18 22c0-7 16-7 16 0l3 15H15l3-15z" fill="url(#bellGold)" stroke="#fff2c6" stroke-width="1"/>
+      <circle cx="26" cy="39" r="3" fill="#b58324"/>
+    </g>
+    <g transform="rotate(14 38 24)">
+      <path d="M30 22c0-7 16-7 16 0l3 15H27l3-15z" fill="url(#bellGold)" stroke="#fff2c6" stroke-width="1"/>
+      <circle cx="38" cy="39" r="3" fill="#b58324"/>
+    </g>
+    <path d="M32 14c-5-5-11-3-10 2 1 3 6 2 10 0 4 2 9 3 10 0 1-5-5-7-10-2z" fill="#b8232d" stroke="#f5d787" stroke-width="1"/>
+    <circle cx="32" cy="15" r="2.8" fill="#f2d27c"/>
+  </symbol>
+
+  <!-- Cena estática de rodapé: Árvore de Natal, Presentes, Velas e Bengala Doce (Ref. PDF pág. 3) -->
+  <symbol id="ic-xmas-scene" viewBox="0 0 180 64">
+    <!-- Bengala doce -->
+    <path d="M18 56V26a6 6 0 0 1 12 0v3" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M18 56V26a6 6 0 0 1 12 0v3" fill="none" stroke="#b8232d" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+    <!-- Árvore de Natal -->
+    <rect x="57" y="50" width="6" height="8" rx="1" fill="#6e4726"/>
+    <polygon points="60,12 42,32 50,32 38,44 47,44 35,53 85,53 73,44 82,44 70,32 78,32" fill="#13523b" stroke="#d4af5a" stroke-width="1.1" stroke-linejoin="round"/>
+    <polygon points="60,5 62,10 67,10 63,13 64,18 60,15 56,18 57,13 53,10 58,10" fill="#f7d87c"/>
+    <circle cx="54" cy="28" r="2" fill="#d93842"/><circle cx="65" cy="36" r="2" fill="#f7d87c"/><circle cx="51" cy="46" r="2" fill="#f7d87c"/><circle cx="69" cy="47" r="2" fill="#d93842"/>
+    <!-- Presentes -->
+    <rect x="94" y="42" width="16" height="15" rx="2" fill="#9e1f28" stroke="#f2d27c" stroke-width="1"/>
+    <path d="M102 42v15M94 49h16" stroke="#f2d27c" stroke-width="2"/>
+    <rect x="113" y="46" width="13" height="11" rx="2" fill="#185942" stroke="#f2d27c" stroke-width="1"/>
+    <path d="M119.5 46v11M113 51.5h13" stroke="#f2d27c" stroke-width="1.8"/>
+    <!-- Velas festivas -->
+    <rect x="140" y="34" width="7" height="23" rx="1.5" fill="#fff6e0" stroke="#d4af5a" stroke-width="1"/>
+    <path d="M143.5 25c2.5 3 2.5 6 0 7.5-2.5-1.5-2.5-4.5 0-7.5z" fill="#ffbe44"/>
+    <rect x="151" y="40" width="6" height="17" rx="1.5" fill="#b8232d" stroke="#d4af5a" stroke-width="1"/>
+    <path d="M154 32c2.2 2.6 2.2 5.2 0 6.5-2.2-1.3-2.2-3.9 0-6.5z" fill="#ffbe44"/>
+  </symbol>
+
+  <!-- Guirlanda horizontal superior para a Faixa Boas Festas (Ref. PDF pág. 2) -->
+  <symbol id="ic-banner-garland" viewBox="0 0 720 74">
+    <defs>
+      <linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff0bd"/>
+        <stop offset="50%" stop-color="#d8ae4e"/>
+        <stop offset="100%" stop-color="#9e7422"/>
+      </linearGradient>
+    </defs>
+    <!-- Ramos de pinheiro arqueados -->
+    <path d="M24 14 Q190 48 360 24 Q530 48 696 14" fill="none" stroke="#1b6649" stroke-width="12" stroke-linecap="round"/>
+    <path d="M24 14 Q190 48 360 24 Q530 48 696 14" fill="none" stroke="#2d8a66" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6"/>
+    <path d="M36 18 Q190 52 360 28 Q530 52 684 18" fill="none" stroke="#e5c36b" stroke-width="1.5" stroke-dasharray="3 9"/>
+    <!-- Laços vermelhos laterais -->
+    <g transform="translate(120,24)">
+      <path d="M0 0c-8-8-18-5-16 3 1 5 9 4 16 0 7 4 15 5 16 0 2-8-8-11-16-3z" fill="#a81d26" stroke="#f5d787" stroke-width="1.2"/>
+      <circle cx="0" cy="1" r="3.5" fill="#e6be63"/>
+    </g>
+    <g transform="translate(600,24)">
+      <path d="M0 0c-8-8-18-5-16 3 1 5 9 4 16 0 7 4 15 5 16 0 2-8-8-11-16-3z" fill="#a81d26" stroke="#f5d787" stroke-width="1.2"/>
+      <circle cx="0" cy="1" r="3.5" fill="#e6be63"/>
+    </g>
+    <!-- Bolas douradas e vermelhas penduradas -->
+    <line x1="225" y1="30" x2="225" y2="48" stroke="#e5c36b" stroke-width="1.4"/>
+    <circle cx="225" cy="53" r="6.5" fill="url(#bellGold)" stroke="#fff3cc" stroke-width="1"/>
+    <line x1="495" y1="30" x2="495" y2="48" stroke="#e5c36b" stroke-width="1.4"/>
+    <circle cx="495" cy="53" r="6.5" fill="url(#bellGold)" stroke="#fff3cc" stroke-width="1"/>
+    <circle cx="72" cy="24" r="4" fill="#c92a34"/><circle cx="172" cy="31" r="3.5" fill="#f2d27c"/>
+    <circle cx="548" cy="31" r="3.5" fill="#f2d27c"/><circle cx="648" cy="24" r="4" fill="#c92a34"/>
+    <!-- Sinos e laço centrais -->
+    <g transform="translate(360,26)">
+      <g transform="rotate(-15)">
+        <path d="M-12 4c0-9 18-9 18 0l3 18h-24l3-18z" fill="url(#bellGold)" stroke="#fff2c6" stroke-width="1.1"/>
+        <circle cx="-3" cy="24" r="3.2" fill="#9e7422"/>
+      </g>
+      <g transform="rotate(15)">
+        <path d="M-6 4c0-9 18-9 18 0l3 18h-24l3-18z" fill="url(#bellGold)" stroke="#fff2c6" stroke-width="1.1"/>
+        <circle cx="3" cy="24" r="3.2" fill="#9e7422"/>
+      </g>
+      <path d="M0 -4c-8-8-18-5-16 3 1 5 9 4 16 0 7 4 15 5 16 0 2-8-8-11-16-3z" fill="#b8232d" stroke="#f5d787" stroke-width="1.2"/>
+      <circle cx="0" cy="-3" r="3.8" fill="#f2d27c"/>
+    </g>
+  </symbol>
 </svg>
 
 <noscript><p style="padding:20px;text-align:center">Este portfólio precisa de JavaScript para funcionar. Ative o JavaScript no navegador.</p></noscript>
@@ -700,18 +991,37 @@ dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animatio
 <!-- ===================== MODAL: VER AULA ===================== -->
 <dialog id="dlgLesson" aria-labelledby="lvTitle">
   <div class="dlg">
+    <!-- Canvas dos fogos de artifício dourados e brancos (Ref. PDF pág. 1) -->
+    <canvas class="seasonal-fireworks" id="seasonalFireworks" aria-hidden="true"></canvas>
+
     <div class="dlg-head">
+      <!-- Papai Noel cruzando a faixa superior (elemento animado) -->
+      <div class="santa-track" aria-hidden="true">
+        <span class="santa-sleigh"><span class="santa-trail">✦ ✧ ⋆</span> 🦌🦌🛷🎅</span>
+      </div>
+
+      <!-- Estrelas e pontos luminosos com brilho discreto (elementos animados) -->
+      <div class="seasonal-sparkles" aria-hidden="true">
+        <i>✦</i><i>✧</i><i>✦</i><i>⋆</i><i>✧</i>
+      </div>
+
       <div>
         <p style="margin:0 0 8px"><span class="chip" id="lvNum"></span><time id="lvDate" style="color:var(--blue-200)"></time></p>
         <h2 id="lvTitle"></h2>
-         
-<p id="lvSeason" class="seasonal-label">
-  🎅 Edição especial • Natal &amp; Ano-Novo
-</p>
-
+        <p id="lvSeason" class="seasonal-label">
+          🎄 Edição Especial • Natal &amp; Ano-Novo ✨
+        </p>
       </div>
+
+      <!-- Guirlanda estática + Sinos com movimento suave de balanço -->
+      <div class="seasonal-head-decor" aria-hidden="true">
+        <svg class="orn-wreath"><use href="#ic-xmas-wreath"/></svg>
+        <svg class="orn-bells"><use href="#ic-xmas-bells"/></svg>
+      </div>
+
       <button class="x" type="button" data-close aria-label="Fechar">✕</button>
     </div>
+
     <div class="dlg-body" id="lvBody"></div>
     <div class="dlg-foot" id="lvFoot"></div>
   </div>
@@ -775,7 +1085,6 @@ dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animatio
       <button class="x" type="button" data-close aria-label="Fechar" id="pubX">✕</button>
     </div>
     <div class="dlg-body">
-      <!-- Estado 1: pedir token -->
       <form id="pubForm" autocomplete="off">
         <dl class="pub-target">
           <div><dt>Usuário</dt><dd id="pubOwner"></dd></div>
@@ -791,13 +1100,10 @@ dialog::backdrop{background:rgba(6,18,46,.58);backdrop-filter:blur(3px);animatio
         <p class="hint">Permissão necessária: token clássico com o escopo <code>repo</code> (ou <code>public_repo</code> se o repositório for público), ou token fine-grained com <code>Contents: Read and write</code> neste repositório.</p>
         <button type="submit" hidden>Publicar</button>
       </form>
-      <!-- Estado 2: trabalhando -->
       <ol class="steps" id="pubSteps" hidden></ol>
-      <!-- Estado 3: sucesso -->
       <div id="pubDone" hidden>
         <div class="alert alert-ok"><p><strong>✅ Alterações publicadas com sucesso!</strong></p><p>O GitHub Pages pode levar de 1 a 2 minutos para mostrar a nova versão. Se não aparecer, atualize a página com Ctrl+F5.</p></div>
       </div>
-      <!-- Estado 4: erro -->
       <div id="pubError" hidden>
         <div class="alert alert-err"><p id="pubErrMsg"></p><p id="pubErrHint"></p></div>
       </div>
@@ -1098,21 +1404,23 @@ const GITHUB_PAGES_URL = "https://flaviolyra-jpg.github.io/index.html/";
 const GITHUB_API_URL   = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
 const COMMIT_MESSAGE   = "Atualização do portfólio acadêmico";
 
-/* Marcadores do bloco de dados (montados por concatenação para não
-   aparecerem inteiros aqui dentro e confundirem a busca no HTML). */
+/* Marcadores do bloco de dados */
 const MARK_START = '/* PORTFOLIO_DATA' + '_START */';
 const MARK_END   = '/* PORTFOLIO_DATA' + '_END */';
 
 /* =====================================================================
    2. OUTRAS CONSTANTES
    ===================================================================== */
+const SEASONAL_START_DATE = '2026-12-01';        // início da edição especial de Natal e Ano-Novo
 const DEFAULT_GOAL = 20;                         // meta padrão de aulas no bimestre
-const LS_DRAFT     = 'portfolio_flavio_rascunho_v1';   // rascunho do administrador
-const LS_FIREBASE  = 'portfolio_flavio_firebase_v1';   // configuração do Firebase (não é segredo)
-const SS_ADMIN     = 'portfolio_flavio_admin';         // lembra o modo admin só nesta aba
-const FIREBASE_CONFIG_EMBEDDED = null;           // opcional: cole aqui o firebaseConfig para valer em qualquer computador
+const LS_DRAFT     = 'portfolio_flavio_rascunho_v1';
+const LS_FIREBASE  = 'portfolio_flavio_firebase_v1';
+const SS_ADMIN     = 'portfolio_flavio_admin';
+const FIREBASE_CONFIG_EMBEDDED = null;
 const FIREBASE_COLLECTION = 'portfolios';
 const FIREBASE_DOC        = 'flavio-eletricidade-4bim';
+
+const isSeasonalDate = iso => String(iso || '') >= SEASONAL_START_DATE;
 
 /* =====================================================================
    3. UTILITÁRIOS
@@ -1128,7 +1436,7 @@ function todayISO() {
   const d = new Date();
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 }
-function fmtDate(iso) {                      // 2026-05-12 -> 12/05/2026 (sem problemas de fuso)
+function fmtDate(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
 }
@@ -1147,7 +1455,7 @@ function isHttpUrl(u) {
 const withTimeout = (p, ms = 7000) =>
   Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
-/* Base64 com suporte total a UTF-8 (acentos, ç, ã, õ...) */
+/* Base64 com suporte total a UTF-8 */
 function utf8ToBase64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -1196,10 +1504,10 @@ function animateNumber(el, to, suffix = '') {
    4. ESTADO E DADOS
    ===================================================================== */
 const state = {
-  lessons: [],            // aulas exibidas / em edição
-  goal: DEFAULT_GOAL,     // meta de aulas do bimestre
-  published: null,        // última versão publicada ({publishedAt, goal, lessons})
-  source: 'vazio',        // de onde vieram os dados: publicado | firebase | local | vazio
+  lessons: [],
+  goal: DEFAULT_GOAL,
+  published: null,
+  source: 'vazio',
   admin: false,
   loading: true,
   query: '',
@@ -1249,10 +1557,7 @@ function isDirty() {
   return JSON.stringify({ goal: state.goal, lessons: state.lessons }) !== JSON.stringify(base);
 }
 
-/* ---------- Rascunho local (localStorage) ----------
-   O rascunho só é lido no MODO ADMINISTRADOR e somente se tiver sido
-   criado a partir da versão publicada atual. Assim, um localStorage
-   antigo nunca sobrescreve os dados publicados. */
+/* ---------- Rascunho local (localStorage) ---------- */
 function readDraft() {
   try {
     const raw = localStorage.getItem(LS_DRAFT);
@@ -1322,8 +1627,7 @@ async function remoteSave() {
   } catch { toast('Firebase indisponível. O rascunho ficou salvo só neste navegador.', 'err'); }
 }
 
-/* ---------- Carregamento ----------
-   Prioridade: 1) dados publicados no index.html  2) Firebase  3) localStorage */
+/* ---------- Carregamento ---------- */
 async function loadPublicData() {
   if (state.published) {
     applySnapshot(state.published);
@@ -1338,7 +1642,6 @@ async function loadPublicData() {
   state.source = 'vazio';
 }
 
-/* Salva o rascunho (local e, se configurado, no Firebase) */
 function persist() {
   writeDraft();
   remoteSave();
@@ -1346,11 +1649,113 @@ function persist() {
 }
 
 /* =====================================================================
-   5. MODAIS
+   5. MODAIS E FOGOS DE ARTIFÍCIO (EDIÇÃO ESPECIAL)
    ===================================================================== */
 const dlgLesson = $('#dlgLesson'), dlgForm = $('#dlgForm'), dlgConfirm = $('#dlgConfirm'),
       dlgPublish = $('#dlgPublish'), dlgFirebase = $('#dlgFirebase'), dlgLightbox = $('#dlgLightbox');
 const openDlg = d => { if (!d.open) d.showModal(); };
+
+/* Fogos de artifício dourados e brancos (Ref. PDF pág. 1) */
+const fireworksCtrl = (() => {
+  let raf = 0, timer = 0, particles = [], active = false;
+
+  function stop() {
+    active = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    raf = 0;
+    const canvas = $('#seasonalFireworks');
+    if (canvas) {
+      canvas.classList.remove('is-active');
+      const ctx = canvas.getContext && canvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    particles = [];
+  }
+
+  function burst(w, h) {
+    const cx = w * (0.2 + Math.random() * 0.6);
+    const cy = h * (0.14 + Math.random() * 0.24);
+    const count = 34;
+    const palette = ['#fffdf5', '#f7df94', '#d4af5a', '#ffffff', '#fce9b2'];
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+      const speed = 1.4 + Math.random() * 2.5;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        decay: 0.016 + Math.random() * 0.012,
+        size: 1.5 + Math.random() * 1.5,
+        color: palette[i % palette.length],
+        trail: []
+      });
+    }
+  }
+
+  function start() {
+    stop();
+    if (prefersReduced()) return;
+    const canvas = $('#seasonalFireworks');
+    if (!canvas || !canvas.getContext) return;
+    const box = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, box.width || 720);
+    const h = Math.max(240, box.height || 520);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    active = true;
+    canvas.classList.add('is-active');
+
+    burst(w, h);
+    setTimeout(() => { if (active) burst(w, h); }, 550);
+    setTimeout(() => { if (active) burst(w, h); }, 1250);
+
+    function step() {
+      if (!active) return;
+      ctx.clearRect(0, 0, w, h);
+      particles = particles.filter(p => p.alpha > 0.03);
+      for (const p of particles) {
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 5) p.trail.shift();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.965;
+        p.vy = p.vy * 0.965 + 0.028;
+        p.alpha -= p.decay;
+
+        if (p.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(p.trail[0].x, p.trail[0].y);
+          for (let t = 1; t < p.trail.length; t++) ctx.lineTo(p.trail[t].x, p.trail[t].y);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.alpha * 0.55);
+          ctx.lineWidth = p.size * 0.9;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (particles.length > 0) raf = requestAnimationFrame(step);
+      else stop();
+    }
+
+    raf = requestAnimationFrame(step);
+    timer = setTimeout(stop, 4200);
+  }
+
+  return { start, stop };
+})();
 
 function askConfirm({ title, message, okLabel = 'Confirmar' }) {
   return new Promise(resolve => {
@@ -1400,12 +1805,10 @@ function renderStats() {
   $('#cpText').textContent = `${s.count} de ${s.goal} aulas`;
   $('#cpLamp').classList.toggle('on', s.pct >= 100);
 
-  /* nós do circuito: um por aula da meta (até 40) */
   const nodes = $('#cpNodes');
   const n = s.goal <= 40 ? s.goal : 0;
   nodes.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < s.count ? 'on' : ''}"></i>`).join('');
 
-  /* conquistas */
   const unlocked = BADGES.filter(b => b.test(s)).map(b => b.id);
   const fresh = state.badgesSeen ? unlocked.filter(id => !state.badgesSeen.includes(id)) : [];
   $('#badges').innerHTML = BADGES.map(b => {
@@ -1419,16 +1822,18 @@ function renderStats() {
 const summaryOf = l => l.summary || (l.content.length > 150 ? l.content.slice(0, 150).trim() + '…' : l.content) || 'Sem resumo ainda.';
 
 function cardHTML(l, i) {
+  const seasonal = isSeasonalDate(l.date);
   const cover = l.photos[0]
     ? `<img src="${esc(l.photos[0])}" alt="" loading="lazy" data-photo>`
     : `<span class="ghost" aria-hidden="true">${pad2(l.number)}</span>`;
+  const seasonBadge = seasonal ? `<span class="card-seasonal-tag">🎄 Boas Festas</span>` : '';
   const photos = l.photos.length ? `<p class="card-photos">📷 ${l.photos.length} ${l.photos.length === 1 ? 'foto' : 'fotos'}</p>` : '';
   const admin = state.admin ? `
       <button class="btn btn-ghost btn-sm" type="button" data-act="edit" data-id="${esc(l.id)}">✏️ Editar</button>
       <button class="btn btn-danger btn-sm" type="button" data-act="delete" data-id="${esc(l.id)}">🗑️ Excluir</button>` : '';
   return `
-  <article class="card" style="--i:${Math.min(i, 12)}">
-    <div class="cover">${cover}<span class="num">Aula ${pad2(l.number)}</span></div>
+  <article class="card ${seasonal ? 'card-seasonal' : ''}" style="--i:${Math.min(i, 12)}">
+    <div class="cover">${cover}${seasonBadge}<span class="num">Aula ${pad2(l.number)}</span></div>
     <div class="card-body">
       <time datetime="${esc(l.date)}">${fmtDate(l.date)}</time>
       <h3>${esc(l.title)}</h3>
@@ -1459,29 +1864,31 @@ function renderLessons() {
     grid.innerHTML = `<div class="empty"><strong>Nenhuma aula encontrada</strong>Tente buscar por outro título, data ou palavra do conteúdo.</div>`;
     return;
   }
-const decemberIndex = list.findIndex(l => l.date >= '2026-12-01');
 
-if (decemberIndex === -1) {
-  grid.innerHTML = list.map(cardHTML).join('');
-} else {
-  const beforeDecember = list.slice(0, decemberIndex);
-  const decemberLessons = list.slice(decemberIndex);
+  const decemberIndex = list.findIndex(l => isSeasonalDate(l.date));
 
-  const banner = `
-    <section class="seasonal-divider">
-      <span class="seasonal-decoration left-decoration">🎄</span>
-      <span class="seasonal-decoration right-decoration">✨</span>
-      <h2>Boas Festas!</h2>
-      <p>Um ciclo de aprendizado se aproxima do fim, mas novas conquistas estão por vir.</p>
-      <span class="seasonal-greeting">Feliz Natal • Paz • Luz • Um Ano-Novo de realizações</span>
-    </section>
-  `;
+  if (decemberIndex === -1) {
+    grid.innerHTML = list.map((l, idx) => cardHTML(l, idx)).join('');
+  } else {
+    const beforeDecember = list.slice(0, decemberIndex);
+    const decemberLessons = list.slice(decemberIndex);
 
-  grid.innerHTML =
-    beforeDecember.map(cardHTML).join('') +
-    banner +
-    decemberLessons.map(cardHTML).join('');
-}
+    const banner = `
+      <section class="seasonal-divider" id="faixaBoasFestas" aria-label="Edição Especial de Natal e Ano-Novo">
+        <svg class="seasonal-garland-top" viewBox="0 0 720 74" aria-hidden="true"><use href="#ic-banner-garland"/></svg>
+        <svg class="seasonal-corner left" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-xmas-wreath"/></svg>
+        <svg class="seasonal-corner right" viewBox="0 0 64 64" aria-hidden="true"><use href="#ic-xmas-wreath"/></svg>
+        <h2>Boas Festas!</h2>
+        <p>Um ciclo de aprendizado se aproxima do fim, mas novas conquistas estão por vir.</p>
+        <span class="seasonal-greeting">✦ Feliz Natal • Paz • Luz • Um Ano-Novo de Realizações ✦</span>
+      </section>
+    `;
+
+    grid.innerHTML =
+      beforeDecember.map((l, idx) => cardHTML(l, idx)).join('') +
+      banner +
+      decemberLessons.map((l, idx) => cardHTML(l, decemberIndex + idx)).join('');
+  }
 }
 
 function renderAdmin() {
@@ -1518,29 +1925,44 @@ function openLesson(id) {
   const l = state.lessons.find(x => x.id === id);
   if (!l) return;
   state.viewId = id;
-   
-const isDecemberEdition = String(l.date || '') >= '2026-12-01';
 
-dlgLesson.classList.toggle('seasonal', isDecemberEdition);
-$('#lvSeason').style.display = isDecemberEdition ? 'inline-flex' : 'none';
+  const isDecemberEdition = isSeasonalDate(l.date);
+  dlgLesson.classList.toggle('seasonal', isDecemberEdition);
+  $('#lvSeason').style.display = isDecemberEdition ? 'inline-flex' : 'none';
 
   $('#lvNum').textContent = 'Aula ' + pad2(l.number);
   $('#lvDate').textContent = fmtDate(l.date);
   $('#lvDate').dateTime = l.date;
   $('#lvTitle').textContent = l.title;
+
   const sec = (title, text) => `<div class="lv-sec"><h3>${title}</h3>${text
     ? `<p class="prose">${esc(text)}</p>` : '<p class="muted">Ainda não registrado.</p>'}</div>`;
   const gallery = l.photos.length
     ? `<div class="gallery">${l.photos.map((p, i) => `<button type="button" data-lb="${i}" aria-label="Ampliar foto ${i + 1}"><img src="${esc(p)}" alt="Foto ${i + 1} da aula ${esc(l.title)}" loading="lazy" data-photo></button>`).join('')}</div>`
     : '<p class="muted">Nenhuma foto adicionada a esta aula.</p>';
+
   $('#lvBody').innerHTML = sec('Conteúdo ministrado', l.content) + sec('Desenvolvimento e reflexão', l.reflection)
     + `<div class="lv-sec"><h3>Galeria da aula</h3>${gallery}</div>`;
-  $('#lvFoot').innerHTML = (state.admin ? `
+
+  const seasonalFoot = isDecemberEdition ? `
+    <div class="seasonal-foot-scene" aria-hidden="true">
+      <svg class="seasonal-foot-svg" viewBox="0 0 180 64"><use href="#ic-xmas-scene"/></svg>
+      <div class="seasonal-foot-msg">
+        <strong>Boas Festas!</strong>
+        <span>Feliz Natal • Feliz Ano-Novo</span>
+      </div>
+    </div>` : '';
+
+  $('#lvFoot').innerHTML = seasonalFoot + (state.admin ? `
       <button class="btn btn-danger" type="button" data-act="delete" data-id="${esc(l.id)}">🗑️ Excluir</button>
       <button class="btn btn-ghost" type="button" data-act="edit" data-id="${esc(l.id)}">✏️ Editar</button>` : '')
     + '<button class="btn btn-primary" type="button" data-close>Fechar</button>';
+
   $('#lvBody').scrollTop = 0;
   openDlg(dlgLesson);
+
+  if (isDecemberEdition) fireworksCtrl.start();
+  else fireworksCtrl.stop();
 }
 
 function renderFormPhotos() {
@@ -1615,7 +2037,7 @@ function addPhotosFromInput() {
 
 function saveLessonFromForm(e) {
   e.preventDefault();
-  addPhotosFromInput();                         // aproveita um link digitado e não adicionado
+  addPhotosFromInput();
   const title = $('#fTitle').value.trim();
   const number = parseInt($('#fNumber').value, 10);
   const date = $('#fDate').value;
@@ -1707,7 +2129,6 @@ async function enterAdmin() {
         sessionStorage.setItem(SS_ADMIN, '1');
     } catch {}
 
-    /* usa o rascunho apenas se partir da versão publicada atual */
     const cands = [readDraft(), await remoteLoad()]
         .filter(d => d && d.baseVersion === currentBase())
         .sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
@@ -1720,7 +2141,7 @@ function exitAdmin() {
   const dirty = isDirty();
   state.admin = false;
   try { sessionStorage.removeItem(SS_ADMIN); } catch {}
-  if (state.published) applySnapshot(state.published);   // visão pública = versão publicada
+  if (state.published) applySnapshot(state.published);
   renderAll();
   toast(dirty ? 'Você saiu. As alterações não publicadas continuam salvas neste navegador.' : '🚪 Você saiu do modo administrador.');
 }
@@ -1771,7 +2192,6 @@ function ghStatusError(status) {
   return new PublishError(`❌ O GitHub respondeu com um erro (código ${status}). Tente novamente em instantes.`);
 }
 
-/* Chamada à API do GitHub. O token só é usado no cabeçalho desta requisição. */
 async function ghFetch(url, options, token) {
   let res;
   try {
@@ -1787,7 +2207,6 @@ async function ghFetch(url, options, token) {
   return res;
 }
 
-/* Lê o index.html atual do GitHub (branch main): devolve SHA e texto */
 async function githubGetFile(token) {
   const url = `${GITHUB_API_URL}?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
   const res = await ghFetch(url, { method: 'GET' }, token);
@@ -1796,14 +2215,13 @@ async function githubGetFile(token) {
   let html;
   if (json.encoding === 'base64' && json.content) {
     html = base64ToUtf8(json.content);
-  } else {                                           // arquivos grandes vêm sem conteúdo embutido
+  } else {
     const raw = await ghFetch(url, { method: 'GET', headers: { 'Accept': 'application/vnd.github.raw+json' } }, token);
     html = await raw.text();
   }
   return { sha: json.sha, html };
 }
 
-/* Troca somente o bloco de dados publicados dentro do HTML */
 function injectPublishedData(html, data) {
   const a = html.indexOf(MARK_START);
   const b = a >= 0 ? html.indexOf(MARK_END, a + MARK_START.length) : -1;
@@ -1816,7 +2234,6 @@ function injectPublishedData(html, data) {
     + html.slice(b);
 }
 
-/* Etapas na janela de publicação */
 const PUB_STEPS = [
   'Lendo o index.html atual no GitHub (branch main)',
   'Enviando as fotos para o GitHub e preparando os dados',
@@ -1834,7 +2251,7 @@ function setPubView(view) {
   else if (view === 'error') foot.innerHTML = '<button class="btn btn-ghost" type="button" data-close>Fechar</button><button class="btn btn-primary" type="button" id="pubRetry">Tentar novamente</button>';
   else foot.innerHTML = '';
 }
-function setStep(n, status) {                    // status: active | done
+function setStep(n, status) {
   $('#pubSteps').innerHTML = PUB_STEPS.map((t, i) => {
     const st = i < n ? 'done' : (i === n ? status : '');
     const mark = st === 'done' ? '✔' : (st === 'active' ? '<span class="spin"></span>' : '○');
@@ -1892,7 +2309,7 @@ async function uploadPendingPhotos(token, lessons) {
 async function runPublish() {
   const field = $('#pubToken');
   let token = field.value.trim();
-  field.value = '';                              // o token sai do campo imediatamente
+  field.value = '';
   if (!token) {
     $('#pubErrMsg').textContent = '❌ Cole o seu Personal Access Token do GitHub para publicar.';
     $('#pubErrHint').textContent = 'Ele é pedido a cada publicação e nunca é guardado.';
@@ -1902,7 +2319,7 @@ async function runPublish() {
   setPubView('working');
   try {
     setStep(0, 'active');
-    const file = await githubGetFile(token);     // SHA + conteúdo atual (ref=main)
+    const file = await githubGetFile(token);
     setStep(1, 'active');
     await uploadPendingPhotos(token, state.lessons);
     const data = { version: 1, publishedAt: new Date().toISOString(), goal: state.goal, lessons: state.lessons };
@@ -1918,7 +2335,6 @@ async function runPublish() {
         branch: GITHUB_BRANCH
       })
     }, token);
-    /* sucesso: a versão publicada passa a ser a que acabou de ir ao GitHub */
     state.published = normalizePublished(data);
     state.pendingPhotoFiles = [];
     state.source = 'publicado';
@@ -1932,7 +2348,7 @@ async function runPublish() {
     $('#pubErrHint').hidden = !$('#pubErrHint').textContent;
     setPubView('error');
   } finally {
-    token = '';                                  // descarta o token da memória
+    token = '';
   }
 }
 
@@ -1962,7 +2378,7 @@ const parseR = r => { const n = parseNum(r.v); return n === null ? null : n * r.
 const sum = a => a.reduce((s, x) => s + x, 0);
 const combine = (type, vals) => type === 'serie' ? sum(vals) : (vals.some(v => v === 0) ? 0 : 1 / sum(vals.map(v => 1 / v)));
 
-function fmtSI(x, unit) {                        // 1200 -> "1,2 kΩ"
+function fmtSI(x, unit) {
   if (!isFinite(x)) return '∞ ' + unit;
   if (x === 0) return '0 ' + unit;
   const P = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n']];
@@ -2098,7 +2514,7 @@ function onCalcClick(e) {
 function onCalcInput(e) {
   const t = e.target;
   if (t.id === 'calcVolts') return renderCalcResult();
-  if (t.dataset.f) {                              // campo de resistor
+  if (t.dataset.f) {
     const list = t.dataset.g === 's' ? calc.simple : calc.groups[+t.dataset.g]?.items;
     const row = list && list[+t.dataset.i];
     if (!row) return;
@@ -2157,7 +2573,7 @@ function initParticles() {
   resize();
   window.addEventListener('resize', resize);
   if (prefersReduced() || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([en]) => {           // anima só enquanto o hero está visível
+  new IntersectionObserver(([en]) => {
     if (en.isIntersecting) { if (!raf) raf = requestAnimationFrame(step); }
     else { cancelAnimationFrame(raf); raf = 0; }
   }).observe(canvas.parentElement);
@@ -2176,8 +2592,9 @@ function bindEvents() {
     if (e.target === d && d.id !== 'dlgConfirm' && !d.hasAttribute('data-static')) d.close();
     else if (e.target === d && d.id === 'dlgConfirm') d.close();
   }));
+  dlgLesson.addEventListener('close', () => fireworksCtrl.stop());
 
-  /* imagem quebrada: troca por um aviso discreto */
+  /* imagem quebrada */
   document.addEventListener('error', e => {
     const img = e.target;
     if (img.tagName === 'IMG' && img.hasAttribute('data-photo') && !img.dataset.failed) {
@@ -2197,7 +2614,7 @@ function bindEvents() {
     else if (b.dataset.act === 'delete' && state.admin) deleteLesson(id);
   });
 
-  /* ações do administrador (barra, botões e estado vazio) */
+  /* ações do administrador */
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-admin]');
     if (!b || !state.admin) return;
@@ -2207,7 +2624,7 @@ function bindEvents() {
     else if (a === 'publish') openPublish();
     else if (a === 'exit') exitAdmin();
   });
-  const goAdmin = () => enterAdmin().then(() => toast('🔐 Modo administrador ativado.'));
+  const goAdmin = () => enterAdmin().then(() => { if (state.admin) toast('🔐 Modo administrador ativado.'); });
   $('#btnAdminEnter').addEventListener('click', goAdmin);
   $('#btnAdminFooter').addEventListener('click', goAdmin);
 
@@ -2217,7 +2634,7 @@ function bindEvents() {
     state.goal = sanitizeGoal(e.target.value); persist();
   });
 
-  /* galeria da aula (miniaturas -> ampliar) */
+  /* galeria da aula */
   $('#lvBody').addEventListener('click', e => {
     const b = e.target.closest('[data-lb]');
     const l = state.lessons.find(x => x.id === state.viewId);
@@ -2248,7 +2665,7 @@ function bindEvents() {
     if (e.target.closest('#pubRetry')) { setPubView('idle'); setTimeout(() => $('#pubToken').focus(), 50); }
   });
   dlgPublish.addEventListener('close', () => { $('#pubToken').value = ''; });
-  dlgPublish.addEventListener('cancel', e => { if (!$('#pubSteps').hidden) e.preventDefault(); });   // não fecha no meio do envio
+  dlgPublish.addEventListener('cancel', e => { if (!$('#pubSteps').hidden) e.preventDefault(); });
 
   /* Firebase */
   $('#fbForm').addEventListener('submit', async e => {
@@ -2280,12 +2697,12 @@ function bindEvents() {
    13. INICIALIZAÇÃO
    ===================================================================== */
 async function boot() {
-  state.published = normalizePublished(PUBLISHED_PORTFOLIO_DATA);   // dados publicados dentro deste index.html
+  state.published = normalizePublished(PUBLISHED_PORTFOLIO_DATA);
   bindEvents();
   renderCalcInputs();
   renderCalcResult();
   initParticles();
-  renderAll();                                   // mostra "Carregando aulas…"
+  renderAll();
   await loadPublicData();
   state.loading = false;
   let wasAdmin = false;
